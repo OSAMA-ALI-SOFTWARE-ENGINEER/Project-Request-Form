@@ -1,0 +1,76 @@
+/* Overlay */
+.prp-popup-overlay {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+
+/* Popup content with smooth scroll */
+.prp-popup-content {
+  position: relative;
+  margin: 5% auto;
+  padding: 20px;
+  background: #fff;
+  width: 90%;
+  max-width: 600px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+
+  max-height: 90vh;
+  overflow-y: auto;
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* IE/Edge */
+  scroll-behavior: smooth;    /* native smooth scroll */
+}
+
+/* Hide scrollbar but keep scroll */
+.prp-popup-content::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* Scroll indicators (top & bottom fade) */
+.prp-popup-content::before,
+.prp-popup-content::after {
+  content: "";
+  position: sticky;
+  left: 0;
+  right: 0;
+  height: 20px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.prp-popup-content::before {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.9), transparent);
+}
+
+.prp-popup-content::after {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(255,255,255,0.9), transparent);
+}
+
+
+.prp-popup-close:hover {
+  color: red;
+}
+
+/* tiny ensure close button is visible & clickable */
+.prp-popup-close {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  background: transparent;
+  border: none;
+  font-size: 32px;
+  font-weight: 700;
+  color: #333;
+  cursor: pointer;
+  z-index: 1001;
+}
